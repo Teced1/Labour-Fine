@@ -49,7 +49,7 @@ exports.createBooking = async (req, res) => {
 
 exports.getMyBookings = async (req, res) => {
   try {
-    const filter = req.user.role === 'worker' ? { worker: req.user.id } : { customer: req.user.id };
+    const filter = { $or: [{ customer: req.user.id }, { worker: req.user.id }] };
     if (req.query.status) filter.status = req.query.status;
 
     // Pagination
